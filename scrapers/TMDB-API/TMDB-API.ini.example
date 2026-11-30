@@ -1,0 +1,5 @@
+; Copy this file to TMDB-API.ini (same folder as TMDB-API.py) and put your own key in it.
+; Either kind works: the short "API Key" or the long "API Read Access Token" (starts with eyJ).
+[tmdb]
+api_key = PASTE_YOUR_KEY_HERE
+language = en-US

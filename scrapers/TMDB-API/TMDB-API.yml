@@ -1,0 +1,60 @@
+name: TMDB API
+# ignore: README.md test_tmdb_api.py *__pycache__*
+
+# Searches the official TMDB API (needs your key in TMDB-API.ini beside this file).
+#   Scene:     "Scrape with… > TMDB API" and type or keep the scene's name: pick a show or movie and the scene gets it
+#              as a group (Stash offers to create it) plus the network or company as studio.
+#   Performer: the same button on the performer page searches TMDB people by name and fills the details.
+#   An address from themoviedb.org (/tv, /movie, /person) also works.
+
+sceneByName:
+  action: script
+  script:
+    - python
+    - TMDB-API.py
+    - scene-by-name
+sceneByQueryFragment:
+  action: script
+  script:
+    - python
+    - TMDB-API.py
+    - scene-by-query-fragment
+sceneByURL:
+  - action: script
+    url:
+      - themoviedb.org/tv/
+      - themoviedb.org/movie/
+    script:
+      - python
+      - TMDB-API.py
+      - scene-by-url
+movieByURL:
+  - action: script
+    url:
+      - themoviedb.org/tv/
+      - themoviedb.org/movie/
+    script:
+      - python
+      - TMDB-API.py
+      - group-by-url
+performerByName:
+  action: script
+  script:
+    - python
+    - TMDB-API.py
+    - performer-by-name
+performerByFragment:
+  action: script
+  script:
+    - python
+    - TMDB-API.py
+    - performer-by-fragment
+performerByURL:
+  - action: script
+    url:
+      - themoviedb.org/person/
+    script:
+      - python
+      - TMDB-API.py
+      - performer-by-url
+# Last Updated November 24, 2026
