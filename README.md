@@ -28,8 +28,9 @@ Each scraper lives in `scrapers/<id>/` with its yml named `<id>.yml`. The index 
 `# requires: Id` lists a dependency.
 
 Changes from the stock template: the `*.yml` loop skips its own pattern when no yml sits directly in `scrapers/`
-(otherwise it adds a bogus `id: *` entry to the index), and `set -f` around `zip` so `# ignore:` patterns reach `zip`
-unexpanded.
+(otherwise it adds a bogus `id: *` entry to the index), `set -f` around `zip` so `# ignore:` patterns reach `zip`
+unexpanded, and the scraper's name is written to the index as a quoted string (the stock template stripped the quotes,
+which breaks the index as YAML when a name contains `: `).
 
 ## License
 

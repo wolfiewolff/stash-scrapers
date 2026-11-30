@@ -16,7 +16,19 @@ fi
 rm -rf "$outdir"
 mkdir -p "$outdir"
 
-buildScraper() 
+# A text value for index.yml that is always valid YAML. The stock template wrote the name with its quotes stripped, so a
+# name containing ": " or "#" would break the whole index (Stash then refuses it with "yaml: ... mapping values are not
+# allowed in this context"). A value already quoted in the scraper's yml is kept as it is; any other value gets double
+# quotes, with \ and " escaped.
+yamlScalar()
+{
+    case "$1" in
+        \"*\"|\'*\') printf '%s' "$1" ;;
+        *) printf '"%s"' "$(printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g')" ;;
+    esac
+}
+
+buildScraper()
 {
     f=$1
     dir=$(dirname "$f")
@@ -42,7 +54,7 @@ buildScraper()
     # copy other files
     zipfile=$(realpath "$outdir/$scraper_id.zip")
 
-    name=$(grep "^name:" "$f" | cut -d' ' -f2- | sed -e 's/\r//' -e 's/^"\(.*\)"$/\1/')
+    name=$(yamlScalar "$(grep "^name:" "$f" | head -n 1 | cut -d' ' -f2- | sed -e 's/\r//')")
     ignore=$(grep "^# ignore:" "$f" | cut -c 10- | sed -e 's/\r//')
     dep=$(grep "^# requires:" "$f" | cut -c 12- | sed -e 's/\r//')
 
