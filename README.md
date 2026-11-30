@@ -1,24 +1,36 @@
-# Template for creating Stash scrapers source index
+# stash-scrapers
 
-This template allows you to create a new repository with a few clicks with preconfigured GitHub action to publish your scrapers source index. 
-_This assumes you already know how to create scrapers for Stash. If you don't, first read [this](https://docs.stashapp.cc/in-app-manual/scraping/scraperdevelopment/)._
+My [Stash](https://github.com/stashapp/stash) scrapers, published as a scraper source index. Made from the official
+[scrapers-repo-template](https://github.com/stashapp/scrapers-repo-template).
 
-## How to use it?
+## Install
 
-1. Click **Use this template** > **Create a new repository**. 
-1. Choose a repository name and click **Create repository**.
-1. Open **Settings** and head to **Pages**.
-1. Under Build and deployment select the Source as GitHub Actions.
+In Stash: **Settings → Metadata Providers → Available Scrapers → Add Source**, then use this URL (give it any name and
+local path):
 
-Now add your scrapers to [scrapers](/scrapers) directory and they will be automatically published to the source index.
+```
+https://wolfiewolff.github.io/stash-scrapers/main/index.yml
+```
 
-Source index URL: [`https://<your-username>.github.io/<repository-name>/main/index.yml`](https://<your-username>.github.io/<repository-name>/main/index.yml)
+## Scrapers
 
-## Share your scrapers
+| Scraper | What it does |
+|---|---|
+| [TMDB API](scrapers/TMDB-API) | Searches the official TMDB API with your own key: performers, and scenes as a group plus studio |
 
-- [Create a new topic](https://discourse.stashapp.cc/t/-/146) for your scraper on the community forum.
-- [Add your source index to the list](https://discourse.stashapp.cc/t/-/834) on the Stash community forum.
+**TMDB API needs your key.** After installing, copy `TMDB-API.ini.example` to `TMDB-API.ini` in the same folder and put
+your key after `api_key =`. That file is never part of this repo (`*.ini` is in `.gitignore`) and never leaves your machine.
+
+## Adding or changing a scraper
+
+Each scraper lives in `scrapers/<id>/` with its yml named `<id>.yml`. The index and the zips are built on every push to
+`main` by [build_site.sh](build_site.sh). A `# ignore: pattern pattern` line in the yml leaves files out of the zip, and
+`# requires: Id` lists a dependency.
+
+Changes from the stock template: the `*.yml` loop skips its own pattern when no yml sits directly in `scrapers/`
+(otherwise it adds a bogus `id: *` entry to the index), and `set -f` around `zip` so `# ignore:` patterns reach `zip`
+unexpanded.
 
 ## License
 
-The default license is set to [AGPL-3.0](/LICENCE). Before publishing any scrapers you can change it.
+[AGPL-3.0](LICENCE), the template's default. Change it before publishing if you want a different one.

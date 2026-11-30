@@ -49,12 +49,15 @@ buildScraper()
     # always ignore package file
     ignore="-x $ignore package"
 
+    # set -f: the "# ignore:" patterns go to zip as they are, not expanded by the shell against the scraper's own files
     pushd "$dir" > /dev/null
+    set -f
     if [ "$dir" != "./scrapers" ]; then
         zip -r "$zipfile" . ${ignore} > /dev/null
     else
         zip "$zipfile" "$scraper_id.yml" > /dev/null
     fi
+    set +f
     popd > /dev/null
 
     # write to spec index
@@ -78,6 +81,9 @@ buildScraper()
 
 # find all yml files in ./scrapers - these are packages individually
 for f in ./scrapers/*.yml; do 
+    # with no .yml directly in ./scrapers the pattern stays literal; skip it (a fix to the stock template, which
+    # otherwise adds a bogus "id: *" entry when every scraper lives in its own folder)
+    [ -e "$f" ] || continue
     buildScraper "$f"
 done
 
